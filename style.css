@@ -1,0 +1,202 @@
+/* ---------------------------------------------------
+   1. Reset & variables
+   A reset removes inconsistent default spacing/sizing that
+   browsers apply differently. CSS variables let us define
+   colors/fonts once and reuse them everywhere.
+--------------------------------------------------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #FAFAF8;
+  --ink: #17181C;
+  --ink-soft: #52555E;
+  --accent: #4338CA;      /* deep indigo — used sparingly */
+  --accent-soft: #EDECFB;
+  --line: #E4E4E1;
+
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Centers content and caps the width so text isn't stretched
+   edge-to-edge on wide screens */
+.wrap {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ---------------------------------------------------
+   2. Header
+--------------------------------------------------- */
+.site-header {
+  border-bottom: 1px solid var(--line);
+  padding: 20px 0;
+}
+
+.site-header .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 0.95rem;
+  letter-spacing: 0.05em;
+  border: 1px solid var(--line);
+  padding: 4px 9px;
+  border-radius: 6px;
+}
+
+.site-header nav a {
+  color: var(--ink-soft);
+  text-decoration: none;
+  font-size: 0.95rem;
+  margin-left: 24px;
+  transition: color 0.15s ease;
+}
+
+.site-header nav a:hover,
+.site-header nav a:focus-visible {
+  color: var(--accent);
+}
+
+/* ---------------------------------------------------
+   3. Hero — the "signature" element of this page.
+   The $ whoami line is a small nod to being a developer,
+   used once so it stays a detail, not a gimmick.
+--------------------------------------------------- */
+.hero {
+  padding: 88px 24px 40px;
+}
+
+.prompt {
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  color: var(--accent);
+  margin-bottom: 14px;
+}
+
+.prompt-symbol {
+  color: var(--ink-soft);
+  margin-right: 6px;
+}
+
+.cursor {
+  display: inline-block;
+  width: 8px;
+  height: 1em;
+  background: var(--accent);
+  margin-left: 4px;
+  vertical-align: text-bottom;
+  animation: blink 1.1s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor { animation: none; }
+}
+
+.hero h1 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 3rem;
+  letter-spacing: -0.02em;
+  margin-bottom: 14px;
+}
+
+.tagline {
+  font-size: 1.15rem;
+  color: var(--ink-soft);
+  max-width: 46ch;
+}
+
+/* ---------------------------------------------------
+   4. About & Skills sections
+--------------------------------------------------- */
+.about, .skills {
+  padding: 40px 24px;
+}
+
+h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.4rem;
+  margin-bottom: 16px;
+}
+
+.about p {
+  margin-bottom: 14px;
+  color: var(--ink-soft);
+  max-width: 60ch;
+}
+
+.tag-list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.tag-list li {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  background: var(--accent-soft);
+  color: var(--accent);
+  padding: 6px 12px;
+  border-radius: 6px;
+}
+
+/* ---------------------------------------------------
+   5. Footer
+--------------------------------------------------- */
+.site-footer {
+  border-top: 1px solid var(--line);
+  padding: 24px;
+  margin-top: 40px;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+
+/* ---------------------------------------------------
+   6. Responsive — mobile adjustments
+--------------------------------------------------- */
+@media (max-width: 480px) {
+  .hero {
+    padding: 56px 20px 32px;
+  }
+  .hero h1 {
+    font-size: 2.2rem;
+  }
+  .tagline {
+    font-size: 1.02rem;
+  }
+}
+
+/* Keyboard focus visibility — important for accessibility */
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
