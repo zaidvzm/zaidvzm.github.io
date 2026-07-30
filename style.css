@@ -200,3 +200,16 @@ a:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
+
+.avatar-wrap {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+
+.avatar {
+  width: 240px;
+  height: 240px;
+  border-radius: 10%;
+  object-fit: cover;
+}
