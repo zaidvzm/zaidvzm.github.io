@@ -2,13 +2,11 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <!-- This makes the page render properly on phones instead of zoomed out -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Zaid — Developer</title>
   <meta name="description" content="Personal site of Zaid, a software developer.">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
 
-  <!-- Google Fonts: Space Grotesk for headings, Inter for body text, IBM Plex Mono for small code-style labels -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 
@@ -16,18 +14,18 @@
 </head>
 <body>
 
-  <!-- 
-    Semantic HTML note: we use <header>, <main>, <footer> instead of generic <div>s.
-    This helps screen readers and search engines understand the page structure,
-    and it's just good practice even for a simple page.
-  -->
-
   <header class="site-header">
     <div class="wrap">
-      <span class="logo">ZV</span>
-      <nav>
-        <a href="mailto:you@example.com">Contact</a>
-        <a href="https://github.com/zaidvzm" target="_blank" rel="noopener">GitHub</a>
+      <a href="index.html" class="logo">ZV</a>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+      </button>
+      <nav class="site-nav">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="skills.html">Skills</a>
+        <a href="projects.html">Projects</a>
+        <a href="contact.html">Contact</a>
       </nav>
     </div>
   </header>
@@ -44,31 +42,24 @@
       <p class="tagline">Software developer. I build web applications and enjoy solving algorithmic problems on the side.</p>
     </section>
 
-    <section class="about wrap">
-      <h2>About</h2>
-      <p>
-        I'm a developer working across the full stack — from backend logic in C# to
-        the HTML, CSS, and JavaScript that make it usable. Most of my day-to-day work is
-        in enterprise web applications, where I care about writing code that's not just
-        functional but easy to reason about.
-      </p>
-      <p>
-        Outside of work, I spend time on competitive programming — working through
-        algorithmic problems, from graph traversal to number theory tricks, mostly in C#.
-        I like the puzzle-solving side of it as much as the shipping-software side.
-      </p>
-    </section>
-
-    <section class="skills wrap">
-      <h2>Skills</h2>
-      <ul class="tag-list">
-        <li>C#</li>
-        <li>ASP.NET MVC</li>
-        <li>JavaScript / jQuery</li>
-        <li>SQL</li>
-        <li>Python</li>
-        <li>HTML &amp; CSS</li>
-      </ul>
+    <section class="quick-links wrap">
+      <div class="grid">
+        <a href="about.html" class="quick-card">
+          <span class="card-label">01 · about</span>
+          <h3>Who I am</h3>
+          <p>Background, how I work, and what I care about.</p>
+        </a>
+        <a href="projects.html" class="quick-card">
+          <span class="card-label">02 · projects</span>
+          <h3>What I've built</h3>
+          <p>A few things I've shipped, placeholder for now.</p>
+        </a>
+        <a href="contact.html" class="quick-card">
+          <span class="card-label">03 · contact</span>
+          <h3>Get in touch</h3>
+          <p>Email, GitHub, and other ways to reach me.</p>
+        </a>
+      </div>
     </section>
   </main>
 
@@ -76,10 +67,7 @@
     <p>&copy; <span id="year"></span> Zaid. Built by hand, line by line.</p>
   </footer>
 
-  <script>
-    // Small touch: auto-update the copyright year so I never have to edit it manually
-    document.getElementById('year').textContent = new Date().getFullYear();
-  </script>
+  <script src="script.js"></script>
 
 </body>
 </html>

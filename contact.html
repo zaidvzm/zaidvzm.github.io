@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact — Zaid</title>
+  <meta name="description" content="Get in touch with Zaid, a software developer.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a href="index.html" class="logo">ZV</a>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+      </button>
+      <nav class="site-nav">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="skills.html">Skills</a>
+        <a href="projects.html">Projects</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero wrap">
+      <p class="prompt"><span class="prompt-symbol">$</span> mail --compose<span class="cursor" aria-hidden="true"></span></p>
+      <h1>Contact</h1>
+      <p class="lede">Reach out directly, or use the form below.</p>
+    </section>
+
+    <section class="contact-section wrap">
+      <div class="contact-links">
+        <a href="mailto:you@example.com" class="contact-link">
+          <span>
+            <span class="label">Email</span>
+            <span class="value">you@example.com</span>
+          </span>
+          <span class="arrow">→</span>
+        </a>
+        <a href="https://github.com/zaidvzm" target="_blank" rel="noopener" class="contact-link">
+          <span>
+            <span class="label">GitHub</span>
+            <span class="value">@zaidvzm</span>
+          </span>
+          <span class="arrow">→</span>
+        </a>
+        <a href="#" class="contact-link">
+          <span>
+            <span class="label">LinkedIn</span>
+            <span class="value">[Placeholder link]</span>
+          </span>
+          <span class="arrow">→</span>
+        </a>
+      </div>
+
+      <form class="contact-form" onsubmit="return false;">
+        <div>
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" placeholder="Your name">
+        </div>
+        <div>
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="you@example.com">
+        </div>
+        <div>
+          <label for="message">Message</label>
+          <textarea id="message" name="message" placeholder="What's up?"></textarea>
+        </div>
+        <p class="form-note">[Placeholder form — not yet wired up to send anywhere.]</p>
+        <button type="submit">Send message</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer wrap">
+    <p>&copy; <span id="year"></span> Zaid. Built by hand, line by line.</p>
+  </footer>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
