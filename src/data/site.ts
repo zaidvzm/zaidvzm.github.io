@@ -11,7 +11,7 @@ export const site = {
   linkedin: '',  // e.g. https://www.linkedin.com/in/your-handle (hidden while empty)
   email: '',     // hidden while empty
   // Free key from https://web3forms.com (sent to your email). The form is disabled until set.
-  web3formsKey: '',
+  web3formsKey: '3e847ede-bc6f-40be-a68f-00762d9eaf39',
 };
 
 export const stats = [
