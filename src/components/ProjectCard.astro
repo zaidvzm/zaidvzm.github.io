@@ -1,0 +1,11 @@
+---
+import type { CollectionEntry } from 'astro:content';
+const { project } = Astro.props as { project: CollectionEntry<'projects'> };
+const { title, summary, tags, sample } = project.data;
+---
+<a href={`/projects/${project.id}/`} class="card flex flex-col gap-3" data-reveal>
+  {sample && <span class="text-xs font-semibold uppercase tracking-wider text-amber-600">Sample</span>}
+  <h3 class="text-xl">{title}</h3>
+  <p class="text-zinc-600 dark:text-zinc-400">{summary}</p>
+  <div class="mt-auto flex flex-wrap gap-2">{tags.map((t) => <span class="tag">{t}</span>)}</div>
+</a>
