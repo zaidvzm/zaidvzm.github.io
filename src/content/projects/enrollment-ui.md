@@ -7,13 +7,17 @@ sample: true
 ---
 
 ## Problem
+
 Long forms lose users and are hard to maintain.
 
 ## My role
+
 Describe what you owned: design, backend, UI, testing or leading others.
 
 ## Approach
+
 Split the flow into steps with shared partial views, and validate on both client and server.
 
 ## Result
+
 Add a real, measurable outcome (time saved, errors reduced, pages improved). Leave out anything confidential to your employer.

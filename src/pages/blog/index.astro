@@ -3,9 +3,12 @@ import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 const posts = (await getCollection('blog', (p) => !p.data.draft)).sort((a, b) => +b.data.date - +a.data.date);
 ---
+
 <Base title="Blog">
   <section class="wrap max-w-3xl! py-16">
-    <h1 class="text-4xl"><span class="gradient-text">Blog</span></h1>
+    <h1 class="text-4xl">
+      <span class="gradient-text">Blog</span>
+    </h1>
     <div class="mt-8 space-y-4">
       {posts.map((p) => (
         <a href={`/blog/${p.id}/`} class="card block" data-reveal>

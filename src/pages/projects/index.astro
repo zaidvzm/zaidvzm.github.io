@@ -4,9 +4,16 @@ import Base from '../../layouts/Base.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 ---
+
 <Base title="Projects">
   <section class="wrap py-16">
-    <h1 class="text-4xl">Project <span class="gradient-text">case studies</span></h1>
-    <div class="mt-8 grid gap-4 md:grid-cols-2">{projects.map((p) => <ProjectCard project={p} />)}</div>
+    <h1 class="text-4xl">
+      Project <span class="gradient-text">case studies</span>
+    </h1>
+    <div class="mt-8 grid gap-4 md:grid-cols-2">
+      {projects.map((p) => (
+        <ProjectCard project={p} />
+      ))}
+    </div>
   </section>
 </Base>

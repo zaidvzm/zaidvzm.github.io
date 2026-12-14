@@ -8,8 +8,8 @@ export const site = {
   rotating: ['ASP.NET MVC', 'C#', 'SQL', 'JavaScript', 'Python'],
   photo: '/Zaid.jpg',
   github: 'https://github.com/zaidvzm',
-  linkedin: '',  // e.g. https://www.linkedin.com/in/your-handle (hidden while empty)
-  email: '',     // hidden while empty
+  linkedin: '', // e.g. https://www.linkedin.com/in/your-handle (hidden while empty)
+  email: '', // hidden while empty
   // Free key from https://web3forms.com (sent to your email). The form is disabled until set.
   web3formsKey: '3e847ede-bc6f-40be-a68f-00762d9eaf39',
 };
@@ -23,14 +23,29 @@ export const stats = [
 export const skills = [
   { group: 'Backend', items: ['C#', 'ASP.NET MVC', 'SQL', 'Python'] },
   { group: 'Frontend', items: ['JavaScript', 'jQuery', 'Razor', 'HTML & CSS', 'Bootstrap'] },
-  { group: 'Practice', items: ['Enterprise web apps', 'Data validation', 'Test automation', 'Competitive programming'] },
+  {
+    group: 'Practice',
+    items: ['Enterprise web apps', 'Data validation', 'Test automation', 'Competitive programming'],
+  },
 ];
 
 export const experience = [
-  { role: 'Front End Developer', org: 'EngageCloud', period: '2026 — Present',
-    text: 'Building and maintaining responsive UI components for an enterprise web platform with ASP.NET MVC, Razor and JavaScript/jQuery.' },
-  { role: 'Lead Data Analyst', org: 'Speridian Technologies', period: '2022 — 2025',
-    text: 'Led an 8-member team on an insurance platform focused on Medicare, maintaining a quoting tool’s data accuracy and functionality.' },
-  { role: 'Data Validation Associate', org: 'Benefitalign LLC', period: '2017 — 2020',
-    text: 'Data mining, analysis and dashboards using Excel, SQL, Python and test automation.' },
+  {
+    role: 'Front End Developer',
+    org: 'EngageCloud',
+    period: '2026 — Present',
+    text: 'Building and maintaining responsive UI components for an enterprise web platform with ASP.NET MVC, Razor and JavaScript/jQuery.',
+  },
+  {
+    role: 'Lead Data Analyst',
+    org: 'Speridian Technologies',
+    period: '2022 — 2025',
+    text: 'Led an 8-member team on an insurance platform focused on Medicare, maintaining a quoting tool’s data accuracy and functionality.',
+  },
+  {
+    role: 'Data Validation Associate',
+    org: 'Benefitalign LLC',
+    period: '2017 — 2020',
+    text: 'Data mining, analysis and dashboards using Excel, SQL, Python and test automation.',
+  },
 ];

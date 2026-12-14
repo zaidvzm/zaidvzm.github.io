@@ -8,16 +8,27 @@ const { entry } = Astro.props;
 const { Content } = await render(entry);
 const { title, summary, tags, repo, demo, sample } = entry.data;
 ---
+
 <Base title={title} description={summary}>
   <article class="wrap max-w-3xl! py-16">
-    <a href="/projects/" class="text-sm text-brand">← All projects</a>
+    <a href="/projects/" class="text-sm text-brand">
+      ← All projects
+    </a>
     <h1 class="mt-4 text-4xl">{title}</h1>
-    {sample && <p class="mt-2 text-sm font-semibold text-amber-600">Sample case study: replace with your own details.</p>}
-    <div class="mt-4 flex flex-wrap gap-2">{tags.map((t) => <span class="tag">{t}</span>)}</div>
+    {sample && (
+      <p class="mt-2 text-sm font-semibold text-amber-600">Sample case study: replace with your own details.</p>
+    )}
+    <div class="mt-4 flex flex-wrap gap-2">
+      {tags.map((t) => (
+        <span class="tag">{t}</span>
+      ))}
+    </div>
     <div class="mt-4 flex gap-4 font-semibold text-brand">
       {repo && <a href={repo}>Source →</a>}
       {demo && <a href={demo}>Live demo →</a>}
     </div>
-    <div class="prose-body"><Content /></div>
+    <div class="prose-body">
+      <Content />
+    </div>
   </article>
 </Base>

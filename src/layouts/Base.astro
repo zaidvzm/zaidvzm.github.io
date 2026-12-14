@@ -2,11 +2,20 @@
 import '../styles/global.css';
 import { ClientRouter } from 'astro:transitions';
 import { site } from '../data/site';
-interface Props { title?: string; description?: string }
+interface Props {
+  title?: string;
+  description?: string;
+}
 const { title, description = site.intro } = Astro.props;
 const fullTitle = title ? `${title} — ${site.name}` : `${site.name} — ${site.role}`;
-const nav = [['/', 'Home'], ['/projects/', 'Projects'], ['/blog/', 'Blog'], ['/#contact', 'Contact']];
+const nav = [
+  ['/', 'Home'],
+  ['/projects/', 'Projects'],
+  ['/blog/', 'Blog'],
+  ['/#contact', 'Contact'],
+];
 ---
+
 <!doctype html>
 <html lang="en">
   <head>
@@ -18,11 +27,17 @@ const nav = [['/', 'Home'], ['/projects/', 'Projects'], ['/blog/', 'Blog'], ['/#
     <meta property="og:description" content={description} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
     <script is:inline>
       // Runs before paint to avoid a theme flash; re-applied after page transitions.
       function applyTheme(doc) {
-        let saved; try { saved = localStorage.getItem('theme'); } catch {}
+        let saved;
+        try {
+          saved = localStorage.getItem('theme');
+        } catch {}
         const dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
         doc.documentElement.classList.toggle('dark', dark);
         doc.documentElement.classList.add('js');
@@ -35,24 +50,50 @@ const nav = [['/', 'Home'], ['/projects/', 'Projects'], ['/blog/', 'Blog'], ['/#
   <body>
     <header class="sticky top-0 z-20 border-b border-zinc-200/70 bg-zinc-50/80 backdrop-blur dark:border-zinc-800/70 dark:bg-zinc-950/80">
       <nav class="wrap flex flex-wrap items-center justify-between gap-2 py-3">
-        <a href="/" class="font-display text-xl font-bold gradient-text">{site.name}</a>
+        <a href="/" class="font-display text-xl font-bold gradient-text">
+          {site.name}
+        </a>
         <div class="flex items-center gap-4 text-sm font-medium">
-          {nav.map(([href, label]) => <a href={href} class="hover:text-brand">{label}</a>)}
-          <button id="theme" type="button" aria-label="Toggle dark mode" class="cursor-pointer rounded-full border border-zinc-300 px-3 py-1 dark:border-zinc-700">◐</button>
+          {nav.map(([href, label]) => (
+            <a href={href} class="hover:text-brand">
+              {label}
+            </a>
+          ))}
+          <button
+            id="theme"
+            type="button"
+            aria-label="Toggle dark mode"
+            class="cursor-pointer rounded-full border border-zinc-300 px-3 py-1 dark:border-zinc-700"
+          >
+            ◐
+          </button>
         </div>
       </nav>
     </header>
-    <main><slot /></main>
-    <footer class="wrap py-10 text-sm text-zinc-500">© {new Date().getFullYear()} {site.name} · Built with Astro and Tailwind CSS</footer>
+    <main>
+      <slot />
+    </main>
+    <footer class="wrap py-10 text-sm text-zinc-500">
+      © {new Date().getFullYear()} {site.name} · Built with Astro and Tailwind CSS
+    </footer>
     <script>
       document.addEventListener('astro:page-load', () => {
         document.getElementById('theme')?.addEventListener('click', () => {
           const dark = document.documentElement.classList.toggle('dark');
-          try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch {}
+          try {
+            localStorage.setItem('theme', dark ? 'dark' : 'light');
+          } catch {}
         });
-        const io = new IntersectionObserver((entries) => entries.forEach((e) => {
-          if (e.isIntersecting) { e.target.classList.add('shown'); io.unobserve(e.target); }
-        }), { threshold: 0.12 });
+        const io = new IntersectionObserver(
+          (entries) =>
+            entries.forEach((e) => {
+              if (e.isIntersecting) {
+                e.target.classList.add('shown');
+                io.unobserve(e.target);
+              }
+            }),
+          { threshold: 0.12 },
+        );
         document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
       });
     </script>

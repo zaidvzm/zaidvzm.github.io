@@ -2,14 +2,33 @@
 import { site } from '../data/site';
 const ready = Boolean(site.web3formsKey);
 ---
+
 <section id="contact" class="wrap scroll-mt-20 py-20" data-reveal>
-  <h2 class="text-3xl sm:text-4xl">Let’s <span class="gradient-text">talk</span></h2>
+  <h2 class="text-3xl sm:text-4xl">
+    Let’s <span class="gradient-text">talk</span>
+  </h2>
   <p class="mt-2 text-zinc-600 dark:text-zinc-400">Hiring or have a question? Send a message.</p>
   <div class="mt-8 grid gap-8 md:grid-cols-[1fr_2fr]">
     <ul class="space-y-3 font-medium">
-      <li><a class="hover:text-brand" href={site.github}>GitHub →</a></li>
-      {site.linkedin && <li><a class="hover:text-brand" href={site.linkedin}>LinkedIn →</a></li>}
-      {site.email && <li><a class="hover:text-brand" href={`mailto:${site.email}`}>{site.email}</a></li>}
+      <li>
+        <a class="hover:text-brand" href={site.github}>
+          GitHub →
+        </a>
+      </li>
+      {site.linkedin && (
+        <li>
+          <a class="hover:text-brand" href={site.linkedin}>
+            LinkedIn →
+          </a>
+        </li>
+      )}
+      {site.email && (
+        <li>
+          <a class="hover:text-brand" href={`mailto:${site.email}`}>
+            {site.email}
+          </a>
+        </li>
+      )}
     </ul>
     <form id="contact-form" class="space-y-4" action="https://api.web3forms.com/submit" method="POST">
       <input type="hidden" name="access_key" value={site.web3formsKey} />
@@ -17,8 +36,12 @@ const ready = Boolean(site.web3formsKey);
       <input class="field" name="name" placeholder="Your name" aria-label="Your name" required />
       <input class="field" type="email" name="email" placeholder="Your email" aria-label="Your email" required />
       <textarea class="field" name="message" rows="5" placeholder="Message" aria-label="Message" required></textarea>
-      <button class="btn" type="submit" disabled={!ready}>Send message</button>
-      <p id="form-status" role="status" class="text-sm">{ready ? '' : 'Form not set up yet: add web3formsKey in src/data/site.ts'}</p>
+      <button class="btn" type="submit" disabled={!ready}>
+        Send message
+      </button>
+      <p id="form-status" role="status" class="text-sm">
+        {ready ? '' : 'Form not set up yet: add web3formsKey in src/data/site.ts'}
+      </p>
     </form>
   </div>
 </section>
@@ -32,7 +55,11 @@ const ready = Boolean(site.web3formsKey);
       button.disabled = true;
       status.textContent = 'Sending…';
       try {
-        const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+        const res = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { Accept: 'application/json' },
+        });
         if (!res.ok) throw new Error();
         form.reset();
         status.textContent = 'Thanks! Your message was sent.';

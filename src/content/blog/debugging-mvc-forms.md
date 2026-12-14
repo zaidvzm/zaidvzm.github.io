@@ -5,7 +5,7 @@ date: 2026-12-13
 tags: [ASP.NET MVC, C#]
 ---
 
-*This is sample content. Rewrite it in your own words or delete it.*
+_This is sample content. Rewrite it in your own words or delete it._
 
 When a controller action receives an empty model, check these in order:
 
