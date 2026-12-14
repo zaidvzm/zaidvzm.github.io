@@ -1,0 +1,119 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Moderation">
+  <admin-panel class="wrap block max-w-3xl! py-16">
+    <h1 class="text-4xl">Moderation</h1>
+    <p class="mt-4" role="status" data-status></p>
+    <form class="mt-4 space-y-3">
+      <input class="field" type="email" name="email" placeholder="Email" aria-label="Email" autocomplete="username" required />
+      <input class="field" type="password" name="password" placeholder="Password" aria-label="Password" autocomplete="current-password" required />
+      <button class="btn cursor-pointer" type="submit">Sign in</button>
+    </form>
+    <div data-panel hidden>
+      <button type="button" class="btn-ghost cursor-pointer" data-signout>Sign out</button>
+      <ul class="mt-6 space-y-3" data-list></ul>
+    </div>
+  </admin-panel>
+</Base>
+
+<script>
+  import { supabase } from '../lib/supabase';
+  const BADGES = ['Colleague', 'Manager', 'Friend', 'HR', 'Recruiter'];
+
+  class AdminPanel extends HTMLElement {
+    started = false;
+
+    connectedCallback() {
+      if (this.started) return;
+      this.started = true;
+      const $ = <T extends Element>(s: string) => this.querySelector<T>(s)!;
+      const status = $('[data-status]');
+      const form = $<HTMLFormElement>('form');
+      const panel = $<HTMLElement>('[data-panel]');
+      const list = $('[data-list]');
+      if (!supabase) {
+        form.hidden = true;
+        status.textContent = 'Add supabaseUrl and supabaseKey in src/data/site.ts first.';
+        return;
+      }
+      const db = supabase;
+
+      const button = (label: string, action: () => PromiseLike<{ error: unknown }>) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'btn-ghost cursor-pointer';
+        b.textContent = label;
+        b.addEventListener('click', async () => {
+          b.disabled = true;
+          const { error } = await action();
+          await load();
+          if (error) status.textContent = 'That change failed.';
+        });
+        return b;
+      };
+
+      const load = async () => {
+        const { data, error } = await db.from('comments').select('*').order('approved').order('created_at', { ascending: false });
+        if (error) return void (status.textContent = error.message);
+        status.textContent = `${data.filter((c) => !c.approved).length} waiting for review`;
+        list.replaceChildren(
+          ...data.map((c) => {
+            const li = document.createElement('li');
+            li.className = 'card space-y-3';
+            const meta = document.createElement('p');
+            meta.className = 'text-sm text-zinc-500';
+            meta.textContent = `${c.approved ? 'Published' : 'Pending'} · ${c.page} · ${new Date(c.created_at).toLocaleString()}`;
+            const text = document.createElement('p');
+            text.className = 'whitespace-pre-wrap break-words';
+            text.textContent = `${c.name}: ${c.body}`;
+            const select = document.createElement('select');
+            select.className = 'field';
+            select.setAttribute('aria-label', 'Badge');
+            select.add(new Option('No badge', ''));
+            BADGES.forEach((b) => select.add(new Option(b, b)));
+            select.value = c.badge ?? '';
+            const actions = document.createElement('div');
+            actions.className = 'flex flex-wrap gap-2';
+            const save = (approved: boolean) =>
+              db.from('comments').update({ approved, badge: select.value || null }).eq('id', c.id);
+            actions.append(button(c.approved ? 'Save badge' : 'Approve', () => save(true)));
+            if (c.approved) actions.append(button('Hide', () => save(false)));
+            actions.append(button('Delete', () => db.from('comments').delete().eq('id', c.id)));
+            li.append(meta, text, select, actions);
+            return li;
+          }),
+        );
+      };
+
+      const show = async () => {
+        const { data } = await db.auth.getSession();
+        const signedIn = Boolean(data.session);
+        form.hidden = signedIn;
+        panel.hidden = !signedIn;
+        if (!signedIn) return;
+        const { data: admin } = await db.rpc('is_admin');
+        if (admin) await load();
+        else status.textContent = 'This account is not an admin.';
+      };
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const f = new FormData(form);
+        const { error } = await db.auth.signInWithPassword({ email: String(f.get('email')), password: String(f.get('password')) });
+        if (error) return void (status.textContent = error.message);
+        form.reset();
+        status.textContent = '';
+        show();
+      });
+      $('[data-signout]').addEventListener('click', async () => {
+        await db.auth.signOut();
+        list.replaceChildren();
+        status.textContent = '';
+        show();
+      });
+      show();
+    }
+  }
+  if (!customElements.get('admin-panel')) customElements.define('admin-panel', AdminPanel);
+</script>

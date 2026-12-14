@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import ProjectCard from '../components/ProjectCard.astro';
+import Feedback from '../components/Feedback.astro';
 import Contact from '../components/Contact.astro';
 import { site, stats, skills, experience } from '../data/site';
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order).slice(0, 3);
@@ -100,6 +101,7 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
   </section>
 
   <Contact />
+  <Feedback page="home" />
 </Base>
 <script>
   let timer: number | undefined;

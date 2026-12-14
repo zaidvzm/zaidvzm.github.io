@@ -1,0 +1,115 @@
+---
+// Like button and comments for one page. Usage: <Feedback page="home" />
+interface Props { page: string }
+const { page } = Astro.props;
+---
+<feedback-box data-page={page} class="wrap mt-10 block max-w-3xl! pb-10" hidden>
+  <button type="button" class="btn-ghost cursor-pointer gap-2" data-like>♥ Like <span data-count></span></button>
+
+  <h2 class="mt-10 text-2xl">Comments</h2>
+  <ul class="mt-4 space-y-3" data-list></ul>
+
+  <form class="mt-6 space-y-3">
+    <input class="field" name="name" maxlength="60" placeholder="Your name" aria-label="Your name" required />
+    <textarea class="field" name="body" maxlength="1000" rows="3" placeholder="Your comment" aria-label="Your comment" required></textarea>
+    <input type="text" name="website" class="hidden" tabindex="-1" autocomplete="off" />
+    <button class="btn cursor-pointer" type="submit">Post comment</button>
+    <p class="text-sm" role="status" data-status></p>
+  </form>
+</feedback-box>
+
+<script>
+  import { supabase } from '../lib/supabase';
+
+  function visitorId() {
+    try {
+      let id = localStorage.getItem('visitor');
+      if (!id) localStorage.setItem('visitor', (id = crypto.randomUUID()));
+      return id;
+    } catch {
+      return crypto.randomUUID();
+    }
+  }
+
+  class FeedbackBox extends HTMLElement {
+    started = false;
+
+    connectedCallback() {
+      if (!supabase || this.started) return;
+      this.started = true;
+      this.hidden = false;
+      const db = supabase;
+      const page = this.dataset.page!;
+      const $ = <T extends Element>(s: string) => this.querySelector<T>(s)!;
+      const like = $<HTMLButtonElement>('[data-like]');
+      const count = $('[data-count]');
+      const list = $('[data-list]');
+      const status = $('[data-status]');
+      const form = $<HTMLFormElement>('form');
+
+      const loadCount = async () => {
+        const { data, error } = await db.rpc('like_count', { p: page });
+        if (!error) count.textContent = String(data);
+      };
+
+      const loadComments = async () => {
+        const { data, error } = await db
+          .from('comments')
+          .select('name, body, badge')
+          .eq('page', page)
+          .eq('approved', true)
+          .order('created_at', { ascending: false });
+        if (error) return void (list.textContent = 'Comments could not be loaded.');
+        list.replaceChildren(
+          ...data.map((c) => {
+            const li = document.createElement('li');
+            li.className = 'card';
+            const head = document.createElement('p');
+            head.className = 'flex flex-wrap items-center gap-2 font-semibold';
+            // textContent (never innerHTML) so visitors cannot inject code
+            head.textContent = c.name;
+            if (c.badge) {
+              const badge = document.createElement('span');
+              badge.className = 'tag';
+              badge.textContent = c.badge;
+              head.append(badge);
+            }
+            const body = document.createElement('p');
+            body.className = 'mt-2 whitespace-pre-wrap break-words';
+            body.textContent = c.body;
+            li.append(head, body);
+            return li;
+          }),
+        );
+        if (!data.length) list.textContent = 'No comments yet.';
+      };
+
+      like.addEventListener('click', async () => {
+        like.disabled = true;
+        const { error } = await db.from('likes').insert({ page, visitor: visitorId() });
+        // 23505 = this visitor already liked this page
+        if (error && error.code !== '23505') like.disabled = false;
+        else loadCount();
+      });
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const f = new FormData(form);
+        if (f.get('website')) return; // bot trap
+        const button = form.querySelector('button')!;
+        button.disabled = true;
+        const { error } = await db
+          .from('comments')
+          .insert({ page, name: String(f.get('name')).trim(), body: String(f.get('body')).trim() });
+        button.disabled = false;
+        if (error) return void (status.textContent = 'Sorry, that did not send. Please try again.');
+        form.reset();
+        status.textContent = 'Thanks! Your comment will appear after review.';
+      });
+
+      loadCount();
+      loadComments();
+    }
+  }
+  if (!customElements.get('feedback-box')) customElements.define('feedback-box', FeedbackBox);
+</script>
