@@ -18,7 +18,7 @@ export const site = {
 
 export const stats = [
   { value: '2017', label: 'Working with data and software since' },
-  { value: '8', label: 'Member team led' },
+  { value: '12', label: 'Member team led' },
   { value: '3', label: 'Roles across data and development' },
 ];
 
@@ -42,7 +42,7 @@ export const experience = [
     role: 'Lead Data Analyst',
     org: 'Speridian Technologies',
     period: '2022 — 2025',
-    text: 'Led an 8-member team on an insurance platform focused on Medicare, maintaining a quoting tool’s data accuracy and functionality.',
+    text: 'Led an 12-member team on an insurance platform focused on Medicare, maintaining a quoting tool’s data accuracy and functionality.',
   },
   {
     role: 'Data Validation Associate',
