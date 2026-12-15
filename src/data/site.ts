@@ -9,7 +9,7 @@ export const site = {
   photo: '/Zaid.jpg',
   github: 'https://github.com/zaidvzm',
   linkedin: 'https://www.linkedin.com/in/zaidvzm', // hidden while empty
-  email: 'zaidmuhammad007@gmail.com', // hidden while empty
+  email: '', // hidden while empty
   // Free key from https://web3forms.com (sent to your email). The form is disabled until set.
   web3formsKey: '3e847ede-bc6f-40be-a68f-00762d9eaf39',
   supabaseUrl: 'https://txxyhofwrynsolsrwsso.supabase.co',
