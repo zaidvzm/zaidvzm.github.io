@@ -2,16 +2,21 @@
 // Like button and comments for one page. Usage: <Feedback page="home" />
 interface Props { page: string }
 const { page } = Astro.props;
+const thing = page === 'home' ? 'my website' : page.startsWith('blog/') ? 'this post' : 'this project';
 ---
 <feedback-box data-page={page} class="wrap mt-10 block max-w-3xl! pb-10" hidden>
+  <p class="mb-3 text-lg font-medium">Enjoyed it? Tap the button if you liked {thing} 👇</p>
   <button type="button" class="btn-ghost cursor-pointer gap-2" data-like>♥ Like <span data-count></span></button>
 
-  <h2 class="mt-10 text-2xl">Comments</h2>
+  <h2 class="mt-10 text-2xl">Post a comment</h2>
+  <p class="mt-1 text-zinc-600 dark:text-zinc-400">
+    Share your thoughts or how we know each other. Your name and comment will appear after I review them.
+  </p>
   <ul class="mt-4 space-y-3" data-list></ul>
 
   <form class="mt-6 space-y-3">
     <input class="field" name="name" maxlength="60" placeholder="Your name" aria-label="Your name" required />
-    <textarea class="field" name="body" maxlength="1000" rows="3" placeholder="Your comment" aria-label="Your comment" required></textarea>
+    <textarea class="field" name="body" maxlength="1000" rows="3" placeholder="Write something nice, or tell me what I could improve" aria-label="Your comment" required></textarea>
     <input type="text" name="website" class="hidden" tabindex="-1" autocomplete="off" />
     <button class="btn cursor-pointer" type="submit">Post comment</button>
     <p class="text-sm" role="status" data-status></p>
